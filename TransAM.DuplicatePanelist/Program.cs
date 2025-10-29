@@ -26,14 +26,14 @@ namespace TransAM.DuplicatePanelist
             {
                 MyEventListener eventListener = new MyEventListener();
                 //Load DTSX
-                _objPackage = app.LoadPackage(ConfigurationManager.AppSettings["PackagePath"] + "duplicate_panelist.dtsx", eventListener);
+                _objPackage = app.LoadPackage(ConfigurationManager.AppSettings["PackagePath"] + "panelist.dtsx", eventListener);
 
                 //Global Package Variable
                 Variables _objVariables = _objPackage.Variables;
                 _objVariables["posgre_connection"].Value = System.Configuration.ConfigurationManager.AppSettings["TransAMConnectionString"].ToString();
                 //_objVariables["sql_conn_trans_am_job"].Value = System.Configuration.ConfigurationManager.AppSettings["TransAMConnectionString"].ToString();
-                _objVariables["sftp_path"].Value = System.Configuration.ConfigurationManager.AppSettings["Sftp_Path"].ToString();
-                _objVariables["folder_path"].Value = System.Configuration.ConfigurationManager.AppSettings["Folder_Path"].ToString();
+                //_objVariables["sftp_path"].Value = System.Configuration.ConfigurationManager.AppSettings["Sftp_Path"].ToString();
+                //_objVariables["folder_path"].Value = System.Configuration.ConfigurationManager.AppSettings["Folder_Path"].ToString();
                 //_objVariables["mongo_connection"].Value = System.Configuration.ConfigurationManager.AppSettings["Package_MongoConnectionString"].ToString();
 
                 //Execute DTSX.
